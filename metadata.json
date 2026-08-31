@@ -1,0 +1,6 @@
+{
+  "name": "MCPHub",
+  "description": "AI-Based Crop Price & Market Intelligence Platform for farmers",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

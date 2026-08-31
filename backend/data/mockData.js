@@ -1,0 +1,511 @@
+/**
+ * MCPHub In-Memory Mock Data
+ * Realistic agriculture data focusing on Maharashtra APMC Mandis
+ */
+
+const crops = [
+  {
+    id: "crop_onion",
+    name: "Onion",
+    hindiName: "प्याज",
+    marathiName: "कांदा",
+    category: "Vegetables",
+    variety: "Red Onion / Garwa",
+    grade: "Grade-A FAQ",
+    msp: null,
+    standardUnit: "₹/Quintal",
+    description: "High-demand rabi crop extensively traded in Lasalgaon and Nashik APMC hubs.",
+    imageUrl: "https://images.unsplash.com/photo-1508747703725-719777637510?w=300"
+  },
+  {
+    id: "crop_wheat",
+    name: "Wheat",
+    hindiName: "गेहूं",
+    marathiName: "गहू",
+    category: "Grains & Cereals",
+    variety: "Sharbati / Lokwan",
+    grade: "FAQ Grade 1",
+    msp: 2275,
+    standardUnit: "₹/Quintal",
+    description: "Major cereal grain with strong central procurement and state MSP buffer.",
+    imageUrl: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300"
+  },
+  {
+    id: "crop_rice",
+    name: "Rice (Paddy)",
+    hindiName: "चावल (धान)",
+    marathiName: "तांदूळ (भात)",
+    category: "Grains & Cereals",
+    variety: "Basmati 1121 / Kolam",
+    grade: "Grade-A Super",
+    msp: 2300,
+    standardUnit: "₹/Quintal",
+    description: "Key staple grain with active domestic mandi trade and export demand.",
+    imageUrl: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300"
+  },
+  {
+    id: "crop_tomato",
+    name: "Tomato",
+    hindiName: "टमाटर",
+    marathiName: "टोमॅटो",
+    category: "Vegetables",
+    variety: "Hybrid / Vaishali",
+    grade: "Grade-A Fresh",
+    msp: null,
+    standardUnit: "₹/Quintal",
+    description: "Perishable vegetable with dynamic daily price swings based on farmgate arrivals.",
+    imageUrl: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300"
+  },
+  {
+    id: "crop_potato",
+    name: "Potato",
+    hindiName: "आलू",
+    marathiName: "बटाटा",
+    category: "Vegetables",
+    variety: "Jyoti / Pukhraj",
+    grade: "Cold Storage FAQ",
+    msp: null,
+    standardUnit: "₹/Quintal",
+    description: "Staple tuber with steady wholesale demand in metro consumption hubs.",
+    imageUrl: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300"
+  }
+];
+
+const markets = [
+  {
+    id: "mkt_lasalgaon",
+    name: "Lasalgaon APMC",
+    state: "Maharashtra",
+    district: "Nashik",
+    type: "Principal Mandi (Asia's Largest Onion Hub)",
+    distanceKm: 28,
+    operatingHours: "08:00 AM - 05:30 PM",
+    contactNumber: "+91 2550 266224",
+    address: "Lasalgaon Mandi Yard, Niphad Taluka, Nashik, Maharashtra 422306",
+    isEnamEnabled: true,
+    activeBuyersCount: 142
+  },
+  {
+    id: "mkt_nashik",
+    name: "Nashik APMC (Dindori Road)",
+    state: "Maharashtra",
+    district: "Nashik",
+    type: "Principal APMC Market Yard",
+    distanceKm: 12,
+    operatingHours: "07:30 AM - 06:00 PM",
+    contactNumber: "+91 253 2512341",
+    address: "Panchavati, Dindori Road, Nashik, Maharashtra 422003",
+    isEnamEnabled: true,
+    activeBuyersCount: 198
+  },
+  {
+    id: "mkt_pune",
+    name: "Pune APMC (Gultekdi)",
+    state: "Maharashtra",
+    district: "Pune",
+    type: "Major Regional Terminal Market",
+    distanceKm: 185,
+    operatingHours: "06:00 AM - 07:00 PM",
+    contactNumber: "+91 20 24264500",
+    address: "Gultekdi Market Yard, Pune, Maharashtra 411037",
+    isEnamEnabled: true,
+    activeBuyersCount: 310
+  },
+  {
+    id: "mkt_mumbai",
+    name: "Mumbai APMC (Vashi)",
+    state: "Maharashtra",
+    district: "Thane / Navi Mumbai",
+    type: "Mega Metropolitan Wholesale Terminal",
+    distanceKm: 165,
+    operatingHours: "05:00 AM - 08:00 PM",
+    contactNumber: "+91 22 27888800",
+    address: "Sector 19, Vashi, Navi Mumbai, Maharashtra 400703",
+    isEnamEnabled: true,
+    activeBuyersCount: 520
+  },
+  {
+    id: "mkt_ahmednagar",
+    name: "Ahmednagar APMC",
+    state: "Maharashtra",
+    district: "Ahmednagar",
+    type: "District Principal Mandi",
+    distanceKm: 140,
+    operatingHours: "08:00 AM - 05:00 PM",
+    contactNumber: "+91 241 2341299",
+    address: "Station Road, Ahmednagar, Maharashtra 414001",
+    isEnamEnabled: true,
+    activeBuyersCount: 115
+  }
+];
+
+const prices = [
+  // Onion Prices
+  {
+    id: "price_onion_lasalgaon",
+    cropId: "crop_onion",
+    cropName: "Onion",
+    marketId: "mkt_lasalgaon",
+    marketName: "Lasalgaon APMC",
+    minPrice: 2200,
+    maxPrice: 2650,
+    modalPrice: 2450,
+    unit: "₹/Quintal",
+    arrivalTons: 1450,
+    priceChange24h: 3.2,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Agmarknet / e-NAM Live Feed"
+  },
+  {
+    id: "price_onion_nashik",
+    cropId: "crop_onion",
+    cropName: "Onion",
+    marketId: "mkt_nashik",
+    marketName: "Nashik APMC",
+    minPrice: 2150,
+    maxPrice: 2580,
+    modalPrice: 2390,
+    unit: "₹/Quintal",
+    arrivalTons: 1120,
+    priceChange24h: 1.8,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Agmarknet Live Feed"
+  },
+  {
+    id: "price_onion_pune",
+    cropId: "crop_onion",
+    cropName: "Onion",
+    marketId: "mkt_pune",
+    marketName: "Pune APMC",
+    minPrice: 2350,
+    maxPrice: 2800,
+    modalPrice: 2620,
+    unit: "₹/Quintal",
+    arrivalTons: 980,
+    priceChange24h: 4.1,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Maharashtra MSAMB Feed"
+  },
+  {
+    id: "price_onion_mumbai",
+    cropId: "crop_onion",
+    cropName: "Onion",
+    marketId: "mkt_mumbai",
+    marketName: "Mumbai APMC (Vashi)",
+    minPrice: 2550,
+    maxPrice: 3100,
+    modalPrice: 2890,
+    unit: "₹/Quintal",
+    arrivalTons: 2200,
+    priceChange24h: 2.5,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Agmarknet Terminal Feed"
+  },
+  {
+    id: "price_onion_ahmednagar",
+    cropId: "crop_onion",
+    cropName: "Onion",
+    marketId: "mkt_ahmednagar",
+    marketName: "Ahmednagar APMC",
+    minPrice: 2050,
+    maxPrice: 2480,
+    modalPrice: 2310,
+    unit: "₹/Quintal",
+    arrivalTons: 640,
+    priceChange24h: -1.2,
+    trend: "DOWN",
+    date: "2026-08-30",
+    source: "e-NAM Feed"
+  },
+
+  // Wheat Prices
+  {
+    id: "price_wheat_lasalgaon",
+    cropId: "crop_wheat",
+    cropName: "Wheat",
+    marketId: "mkt_lasalgaon",
+    marketName: "Lasalgaon APMC",
+    minPrice: 2350,
+    maxPrice: 2680,
+    modalPrice: 2520,
+    unit: "₹/Quintal",
+    arrivalTons: 380,
+    priceChange24h: 0.8,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Agmarknet Live Feed"
+  },
+  {
+    id: "price_wheat_nashik",
+    cropId: "crop_wheat",
+    cropName: "Wheat",
+    marketId: "mkt_nashik",
+    marketName: "Nashik APMC",
+    minPrice: 2380,
+    maxPrice: 2710,
+    modalPrice: 2550,
+    unit: "₹/Quintal",
+    arrivalTons: 520,
+    priceChange24h: 1.2,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Agmarknet Live Feed"
+  },
+  {
+    id: "price_wheat_pune",
+    cropId: "crop_wheat",
+    cropName: "Wheat",
+    marketId: "mkt_pune",
+    marketName: "Pune APMC",
+    minPrice: 2450,
+    maxPrice: 2850,
+    modalPrice: 2680,
+    unit: "₹/Quintal",
+    arrivalTons: 740,
+    priceChange24h: 1.5,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Maharashtra MSAMB Feed"
+  },
+  {
+    id: "price_wheat_mumbai",
+    cropId: "crop_wheat",
+    cropName: "Wheat",
+    marketId: "mkt_mumbai",
+    marketName: "Mumbai APMC (Vashi)",
+    minPrice: 2600,
+    maxPrice: 3050,
+    modalPrice: 2840,
+    unit: "₹/Quintal",
+    arrivalTons: 1100,
+    priceChange24h: 0.5,
+    trend: "STABLE",
+    date: "2026-08-30",
+    source: "Agmarknet Terminal Feed"
+  },
+  {
+    id: "price_wheat_ahmednagar",
+    cropId: "crop_wheat",
+    cropName: "Wheat",
+    marketId: "mkt_ahmednagar",
+    marketName: "Ahmednagar APMC",
+    minPrice: 2320,
+    maxPrice: 2640,
+    modalPrice: 2490,
+    unit: "₹/Quintal",
+    arrivalTons: 410,
+    priceChange24h: -0.4,
+    trend: "DOWN",
+    date: "2026-08-30",
+    source: "e-NAM Feed"
+  },
+
+  // Rice Prices
+  {
+    id: "price_rice_pune",
+    cropId: "crop_rice",
+    cropName: "Rice (Paddy)",
+    marketId: "mkt_pune",
+    marketName: "Pune APMC",
+    minPrice: 3300,
+    maxPrice: 4100,
+    modalPrice: 3750,
+    unit: "₹/Quintal",
+    arrivalTons: 620,
+    priceChange24h: 1.1,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Maharashtra MSAMB Feed"
+  },
+  {
+    id: "price_rice_mumbai",
+    cropId: "crop_rice",
+    cropName: "Rice (Paddy)",
+    marketId: "mkt_mumbai",
+    marketName: "Mumbai APMC (Vashi)",
+    minPrice: 3600,
+    maxPrice: 4500,
+    modalPrice: 4120,
+    unit: "₹/Quintal",
+    arrivalTons: 1450,
+    priceChange24h: 2.3,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Agmarknet Terminal Feed"
+  },
+  {
+    id: "price_rice_nashik",
+    cropId: "crop_rice",
+    cropName: "Rice (Paddy)",
+    marketId: "mkt_nashik",
+    marketName: "Nashik APMC",
+    minPrice: 3200,
+    maxPrice: 3850,
+    modalPrice: 3580,
+    unit: "₹/Quintal",
+    arrivalTons: 280,
+    priceChange24h: 0.2,
+    trend: "STABLE",
+    date: "2026-08-30",
+    source: "Agmarknet Live Feed"
+  },
+
+  // Tomato Prices
+  {
+    id: "price_tomato_nashik",
+    cropId: "crop_tomato",
+    cropName: "Tomato",
+    marketId: "mkt_nashik",
+    marketName: "Nashik APMC",
+    minPrice: 1400,
+    maxPrice: 2100,
+    modalPrice: 1780,
+    unit: "₹/Quintal",
+    arrivalTons: 850,
+    priceChange24h: -4.5,
+    trend: "DOWN",
+    date: "2026-08-30",
+    source: "Agmarknet Live Feed"
+  },
+  {
+    id: "price_tomato_pune",
+    cropId: "crop_tomato",
+    cropName: "Tomato",
+    marketId: "mkt_pune",
+    marketName: "Pune APMC",
+    minPrice: 1650,
+    maxPrice: 2400,
+    modalPrice: 2050,
+    unit: "₹/Quintal",
+    arrivalTons: 710,
+    priceChange24h: -2.8,
+    trend: "DOWN",
+    date: "2026-08-30",
+    source: "Maharashtra MSAMB Feed"
+  },
+  {
+    id: "price_tomato_mumbai",
+    cropId: "crop_tomato",
+    cropName: "Tomato",
+    marketId: "mkt_mumbai",
+    marketName: "Mumbai APMC (Vashi)",
+    minPrice: 1900,
+    maxPrice: 2750,
+    modalPrice: 2380,
+    unit: "₹/Quintal",
+    arrivalTons: 1300,
+    priceChange24h: -1.5,
+    trend: "DOWN",
+    date: "2026-08-30",
+    source: "Agmarknet Terminal Feed"
+  },
+
+  // Potato Prices
+  {
+    id: "price_potato_mumbai",
+    cropId: "crop_potato",
+    cropName: "Potato",
+    marketId: "mkt_mumbai",
+    marketName: "Mumbai APMC (Vashi)",
+    minPrice: 1550,
+    maxPrice: 2050,
+    modalPrice: 1820,
+    unit: "₹/Quintal",
+    arrivalTons: 1600,
+    priceChange24h: 1.4,
+    trend: "UP",
+    date: "2026-08-30",
+    source: "Agmarknet Terminal Feed"
+  },
+  {
+    id: "price_potato_pune",
+    cropId: "crop_potato",
+    cropName: "Potato",
+    marketId: "mkt_pune",
+    marketName: "Pune APMC",
+    minPrice: 1450,
+    maxPrice: 1920,
+    modalPrice: 1710,
+    unit: "₹/Quintal",
+    arrivalTons: 950,
+    priceChange24h: 0.6,
+    trend: "STABLE",
+    date: "2026-08-30",
+    source: "Maharashtra MSAMB Feed"
+  },
+  {
+    id: "price_potato_nashik",
+    cropId: "crop_potato",
+    cropName: "Potato",
+    marketId: "mkt_nashik",
+    marketName: "Nashik APMC",
+    minPrice: 1380,
+    maxPrice: 1820,
+    modalPrice: 1630,
+    unit: "₹/Quintal",
+    arrivalTons: 420,
+    priceChange24h: 0.9,
+    trend: "STABLE",
+    date: "2026-08-30",
+    source: "Agmarknet Live Feed"
+  }
+];
+
+const priceHistory = {
+  crop_onion: [
+    { date: "2026-08-01", price: 2150, minPrice: 1950, maxPrice: 2320, volumeTons: 1100 },
+    { date: "2026-08-05", price: 2200, minPrice: 2000, maxPrice: 2380, volumeTons: 1250 },
+    { date: "2026-08-10", price: 2280, minPrice: 2050, maxPrice: 2450, volumeTons: 1180 },
+    { date: "2026-08-15", price: 2340, minPrice: 2100, maxPrice: 2520, volumeTons: 1300 },
+    { date: "2026-08-20", price: 2390, minPrice: 2150, maxPrice: 2590, volumeTons: 1420 },
+    { date: "2026-08-25", price: 2420, minPrice: 2180, maxPrice: 2620, volumeTons: 1380 },
+    { date: "2026-08-30", price: 2450, minPrice: 2200, maxPrice: 2650, volumeTons: 1450 }
+  ],
+  crop_wheat: [
+    { date: "2026-08-01", price: 2460, minPrice: 2300, maxPrice: 2580, volumeTons: 400 },
+    { date: "2026-08-05", price: 2480, minPrice: 2320, maxPrice: 2610, volumeTons: 420 },
+    { date: "2026-08-10", price: 2490, minPrice: 2330, maxPrice: 2620, volumeTons: 390 },
+    { date: "2026-08-15", price: 2510, minPrice: 2340, maxPrice: 2650, volumeTons: 450 },
+    { date: "2026-08-20", price: 2515, minPrice: 2345, maxPrice: 2660, volumeTons: 410 },
+    { date: "2026-08-25", price: 2530, minPrice: 2360, maxPrice: 2670, volumeTons: 380 },
+    { date: "2026-08-30", price: 2550, minPrice: 2380, maxPrice: 2710, volumeTons: 520 }
+  ],
+  crop_rice: [
+    { date: "2026-08-01", price: 3600, minPrice: 3150, maxPrice: 3980, volumeTons: 550 },
+    { date: "2026-08-05", price: 3640, minPrice: 3200, maxPrice: 4020, volumeTons: 580 },
+    { date: "2026-08-10", price: 3680, minPrice: 3220, maxPrice: 4050, volumeTons: 600 },
+    { date: "2026-08-15", price: 3710, minPrice: 3260, maxPrice: 4080, volumeTons: 590 },
+    { date: "2026-08-20", price: 3730, minPrice: 3280, maxPrice: 4090, volumeTons: 610 },
+    { date: "2026-08-25", price: 3740, minPrice: 3290, maxPrice: 4100, volumeTons: 630 },
+    { date: "2026-08-30", price: 3750, minPrice: 3300, maxPrice: 4100, volumeTons: 620 }
+  ],
+  crop_tomato: [
+    { date: "2026-08-01", price: 2450, minPrice: 2100, maxPrice: 2800, volumeTons: 500 },
+    { date: "2026-08-05", price: 2300, minPrice: 1950, maxPrice: 2650, volumeTons: 620 },
+    { date: "2026-08-10", price: 2150, minPrice: 1800, maxPrice: 2500, volumeTons: 700 },
+    { date: "2026-08-15", price: 2000, minPrice: 1650, maxPrice: 2350, volumeTons: 780 },
+    { date: "2026-08-20", price: 1900, minPrice: 1550, maxPrice: 2250, volumeTons: 810 },
+    { date: "2026-08-25", price: 1840, minPrice: 1480, maxPrice: 2180, volumeTons: 840 },
+    { date: "2026-08-30", price: 1780, minPrice: 1400, maxPrice: 2100, volumeTons: 850 }
+  ],
+  crop_potato: [
+    { date: "2026-08-01", price: 1680, minPrice: 1400, maxPrice: 1890, volumeTons: 820 },
+    { date: "2026-08-05", price: 1690, minPrice: 1410, maxPrice: 1900, volumeTons: 850 },
+    { date: "2026-08-10", price: 1700, minPrice: 1420, maxPrice: 1910, volumeTons: 890 },
+    { date: "2026-08-15", price: 1705, minPrice: 1430, maxPrice: 1915, volumeTons: 910 },
+    { date: "2026-08-20", price: 1710, minPrice: 1440, maxPrice: 1920, volumeTons: 930 },
+    { date: "2026-08-25", price: 1710, minPrice: 1445, maxPrice: 1920, volumeTons: 940 },
+    { date: "2026-08-30", price: 1710, minPrice: 1450, maxPrice: 1920, volumeTons: 950 }
+  ]
+};
+
+module.exports = {
+  crops,
+  markets,
+  prices,
+  priceHistory
+};
